@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Hostel</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#" data-home>Smart Hostel</a>
+  <div class="vsep"></div>
+  <span class="vis" id="role">Guest</span>
+  <nav class="links"><button data-do="rooms">Rooms</button><button data-do="how">How it works</button><button data-do="portal">My application</button></nav>
+  <div class="nr"><button class="txt" data-do="office">Hostel office</button>
+    <button class="pillbtn" data-do="portal" aria-label="My account"><svg width="16" height="12" viewBox="0 0 16 12" stroke="currentColor" stroke-width="1.5"><path d="M1 1h14M1 6h14M1 11h14"/></svg><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i></button>
+  </div>
+</header>
+
+<section class="hero intro" id="hero">
+  <div class="slides" id="slides"></div>
+  <div class="mist" id="mist"></div>
+  <div class="topcloud" id="topcloud"></div>
+  <div class="clouds" id="clouds"><div class="c2"></div><div class="c1"></div></div>
+  <div class="fade"></div>
+  <div class="rail" id="rail">
+    <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+    <div class="conn" id="conn"></div>
+    <div class="cap" id="cap"><div class="bar"></div><div class="tx"><h3></h3><p></p></div></div>
+  </div>
+  <div class="search" id="search">
+    <button class="fld act" data-p="wing"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b id="wingL">All wings</b><small>Choose a wing</small></span></button>
+    <button class="fld" data-p="show"><svg viewBox="0 0 24 24"><path d="M3 19v-9M3 15h18v4M21 15v-2a3 3 0 0 0-3-3H3M7 10V7h6v3"/></svg><span><b>Rooms</b><small id="showL">Show all</small></span></button>
+    <button class="fld" data-p="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Deadline</b><small id="deadL">Loading</small></span></button>
+    <button class="fld" data-p="mate"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.5 5 4"/></svg><span><b>Roommate</b><small id="mateL">Find by name</small></span></button>
+    <button class="send" id="send" aria-label="Show these rooms"><svg viewBox="0 0 24 24"><path d="M3 4l18 8-18 8 3.2-8L3 4zm3.2 8H13"/></svg></button>
+    <div class="pop" id="pWing"></div>
+    <div class="pop" id="pShow" style="left:26%"></div>
+    <div class="pop cal" id="pCal" style="left:44%"></div>
+    <div class="pop" id="pMate" style="left:auto;right:40px"></div>
+  </div>
+</section>
+
+<section class="stays" id="stays">
+  <div class="sh"><h2 id="roomsH">Rooms</h2><button class="see" id="see">See all</button></div>
+  <div class="grid" id="g1"></div>
+  <div class="grid row2" id="g2"></div>
+  <div class="grid row2" id="g3" hidden></div>
+</section>
+
+<section class="how" id="how">
+  <div class="sh"><h2>How rooms are given</h2></div>
+  <ol class="steps">
+    <li><h3>1. Pair up</h3><p>Invite one roommate. You become a pair only when they accept.</p><p>Invitations sit in a request graph. A hash table finds each USN.</p></li>
+    <li><h3>2. Choose three rooms</h3><p>Rank three rooms. Your roommate confirms them. A choice is not a reservation.</p><p>Students left alone are sorted by CGPA, and the highest is paired with the lowest.</p></li>
+    <li><h3>3. Rank the pairs</h3><p>The higher combined CGPA goes first. Ties go to whoever confirmed earlier.</p><p>A max heap always hands over the top pair next.</p></li>
+    <li><h3>4. Get a room</h3><p>Each pair gets its first free choice, or any free room after everyone has had a turn.</p><p>If rooms run out, a queue keeps the waiting order. A stack lets the office undo.</p></li>
+  </ol>
+</section>
+
+<div id="detail" role="dialog" aria-modal="true" aria-label="Details"><div class="dband"></div><div class="dwrap" id="dwrap"></div></div>
+<div id="fly"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="cur"></div>
+</body>
+</html>
